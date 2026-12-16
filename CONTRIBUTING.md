@@ -16,9 +16,10 @@
 
 | Зона | Владелец | Файлы |
 |---|---|---|
-| Ядро и контракты | Лид + Claude Code | `src/lib/**` (кроме `src/lib/dashboard/**`), `src/app/api/**`, `src/app/bank/**` (мок приложения), `scripts/db-seed.ts`, `scripts/codex-review.sh`, конфиги, `package.json`, `AGENTS.md`, `CLAUDE.md`, `README.md` |
+| Ядро и контракты | Лид + Claude Code | `src/lib/**` (кроме `src/lib/dashboard/**`), `src/app/api/**`, `src/app/bank/**` (мок приложения), `scripts/db-seed.ts`, `scripts/codex-review.sh`, `scripts/codex-frontend.sh`, конфиги, `package.json`, `AGENTS.md`, `CLAUDE.md`, `README.md` |
 | Данные и качество | Участник A + Codex | `data/dataset/**`, `data/README.md`, `tests/eval/**` (скрипт `scripts/eval.ts` и `docs/metrics.md` ведёт лид) |
-| Панель антифрода | Лид + Claude Code | `src/app/dashboard/**`, `src/components/dashboard/**`, `src/lib/dashboard/**`, `tests/dashboard/**` |
+| Панель антифрода | Лид + Claude Code (данные, `src/lib/dashboard/**`, `tests/dashboard/**`); интерфейс — Codex-фронтендер | `src/app/dashboard/**`, `src/components/dashboard/**`, `src/lib/dashboard/**`, `tests/dashboard/**` |
+| Интерфейс (Codex-фронтендер) | Codex через `scripts/codex-frontend.sh` по заданию Claude Code | `src/components/**`, `src/app/dashboard/**`, `src/app/docs/**`, `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/not-found.tsx`, `src/app/globals.css`, `public/**`, `tests/ui/**` |
 | Презентация | Лид + Claude Code | `docs/presentation/**` |
 
 **Общие контракты** (меняет только лид): `src/lib/domain.ts` (типы, схемы
