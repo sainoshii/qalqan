@@ -7,7 +7,7 @@
 | Лид команды | Claude Code | ведущий разработчик: архитектура, ядро, интеграция, ревью и merge |
 | Участник A | Codex | данные и качество детектора |
 | Участник B | — | выбыл (15 ноября); его задачи — у лида и участника A |
-| — | Codex-ревьюер | автоматическая проверка каждой задачи (`scripts/codex-review.sh`) |
+| — | Агенты-ревьюеры Claude | автоматическая проверка каждой задачи (порядок — в CLAUDE.md) |
 
 ## Зоны (кто какие файлы меняет)
 
@@ -18,8 +18,8 @@
 |---|---|---|
 | Ядро и контракты | Лид + Claude Code | `src/lib/**` (кроме `src/lib/dashboard/**`), `src/app/api/**`, `src/app/bank/**` (мок приложения), `scripts/db-seed.ts`, `scripts/codex-review.sh`, `scripts/codex-frontend.sh`, конфиги, `package.json`, `AGENTS.md`, `CLAUDE.md`, `README.md` |
 | Данные и качество | Участник A + Codex | `data/dataset/**`, `data/README.md`, `tests/eval/**` (скрипт `scripts/eval.ts` и `docs/metrics.md` ведёт лид) |
-| Панель антифрода | Лид + Claude Code (данные, `src/lib/dashboard/**`, `tests/dashboard/**`); интерфейс — Codex-фронтендер | `src/app/dashboard/**`, `src/components/dashboard/**`, `src/lib/dashboard/**`, `tests/dashboard/**` |
-| Интерфейс (Codex-фронтендер) | Codex через `scripts/codex-frontend.sh` по заданию Claude Code | `src/components/**`, `src/app/dashboard/**`, `src/app/docs/**`, `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/not-found.tsx`, `src/app/globals.css`, `public/**`, `tests/ui/**` |
+| Панель антифрода | Лид + Claude Code (данные, `src/lib/dashboard/**`, `tests/dashboard/**`); интерфейс — Claude Code | `src/app/dashboard/**`, `src/components/dashboard/**`, `src/lib/dashboard/**`, `tests/dashboard/**` |
+| Интерфейс | Лид + Claude Code | `src/components/**`, `src/app/dashboard/**`, `src/app/docs/**`, `src/app/page.tsx`, `src/app/layout.tsx`, `src/app/not-found.tsx`, `src/app/globals.css`, `public/**`, `tests/ui/**` |
 | Презентация | Лид + Claude Code | `docs/presentation/**` |
 
 **Общие контракты** (меняет только лид): `src/lib/domain.ts` (типы, схемы
@@ -35,7 +35,7 @@
 4. Перед PR: `npm run check` (lint, типы, тесты, проверка набора) — должен проходить.
 5. Push ветки и pull request в `main`. В описании: что сделано, как проверить,
    что не проверено.
-6. Лид (Claude Code) прогоняет проверку Codex-ревьюера, оставляет замечания,
+6. Лид (Claude Code) прогоняет проверку агентами-ревьюерами, оставляет замечания,
    после исправлений делает merge. Максимум 3 цикла проверки на задачу.
 7. Push напрямую в `main` не делаем.
 
